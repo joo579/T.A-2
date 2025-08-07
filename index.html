@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Crédits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+        }
+
+        body {
+            background-color: #F2F2F7;
+            color: #000;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* En-tête */
+        header {
+            background-color: #FFFFFF;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* Contenu principal */
+        main {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .credit-card {
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .credit-card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .credit-card p {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #E5E5EA;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: #34C759;
+            transition: width 0.3s ease;
+        }
+
+        /* Bouton flottant */
+        .fab {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background-color: #007AFF;
+            color: #FFFFFF;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .fab:hover {
+            background-color: #005BB5;
+        }
+
+        /* Barre de navigation inférieure */
+        nav {
+            background-color: #FFFFFF;
+            padding: 10px 0;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        nav a {
+            color: #007AFF;
+            text-decoration: none;
+            font-size: 12px;
+            text-align: center;
+            flex: 1;
+        }
+
+        nav a.active {
+            font-weight: 600;
+        }
+
+        /* Responsive pour petits écrans */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 20px;
+            }
+
+            .credit-card h2 {
+                font-size: 16px;
+            }
+
+            .credit-card p {
+                font-size: 12px;
+            }
+
+            .fab {
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <h1>Mes Crédits</h1>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <div class="credit-card">
+            <h2>Prêt Immobilier</h2>
+            <p>Montant restant : 150 000 €</p>
+            <p>Prochaine échéance : 1 200 € le 15/08/2025</p>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 60%;"></div>
+            </div>
+        </div>
+        <div class="credit-card">
+            <h2>Prêt Auto</h2>
+            <p>Montant restant : 8 000 €</p>
+            <p>Prochaine échéance : 300 € le 10/08/2025</p>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" style="width: 80%;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bouton flottant -->
+    <div class="fab" onclick="alert('Ajouter un nouveau crédit')">+</div>
+
+    <!-- Barre de navigation -->
+    <nav>
+        <a href="#" class="active">Accueil</a>
+        <a href="#">Calendrier</a>
+        <a href="#">Statistiques</a>
+        <a href="#">Paramètres</a>
+    </nav>
+
+    <script>
+        // Ajouter une interaction simple pour la barre de navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Naviguer vers : ' + e.target.textContent);
+            });
+        });
+    </script>
+</body>
+</html>
